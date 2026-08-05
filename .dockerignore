@@ -1,0 +1,13 @@
+.git
+.gitignore
+.idea
+.vscode
+logs/*.log
+tests
+.phpunit.cache
+README.md
+postman
+*.md
+.env
+Dockerfile
+docker-compose.yml

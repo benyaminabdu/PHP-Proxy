@@ -1,0 +1,9 @@
+/vendor/
+.env
+/logs/*.log
+!.gitkeep
+.idea/
+.vscode/
+*.swp
+.DS_Store
+.phpunit.cache/
