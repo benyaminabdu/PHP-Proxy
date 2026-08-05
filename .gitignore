@@ -1,6 +1,8 @@
 /vendor/
 .env
 /logs/*.log
+/storage/config.json
+/storage/config.json.tmp
 !.gitkeep
 .idea/
 .vscode/

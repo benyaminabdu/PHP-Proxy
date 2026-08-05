@@ -24,9 +24,8 @@ RUN composer install \
 COPY . .
 
 RUN composer dump-autoload --optimize --no-dev \
-    && mkdir -p /app/logs \
-    && chmod +x /app/docker/entrypoint.sh \
-    && if [ ! -f /app/.env ]; then cp /app/.env.example /app/.env; fi
+    && mkdir -p /app/logs /app/storage \
+    && chmod +x /app/docker/entrypoint.sh
 
 EXPOSE 8080
 

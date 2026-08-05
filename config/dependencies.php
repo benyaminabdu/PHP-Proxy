@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Controller\HealthController;
 use App\Middleware\ApiKeyMiddleware;
 use App\Middleware\ExceptionHandlingMiddleware;
+use App\Services\ConfigStore;
 use App\Services\ForwardingService;
 use App\Services\ForwardingServiceInterface;
 use App\Services\RouteRegistry;
@@ -24,8 +25,15 @@ use function DI\get;
 
 return function (ContainerBuilder $containerBuilder): void {
     $containerBuilder->addDefinitions([
-        'settings' => function (): array {
-            return require __DIR__ . '/settings.php';
+        ConfigStore::class => function (): ConfigStore {
+            return new ConfigStore(dirname(__DIR__) . '/storage/config.json');
+        },
+
+        'settings' => function (ContainerInterface $c): array {
+            /** @var callable(ConfigStore): array<string, mixed> $factory */
+            $factory = require __DIR__ . '/settings.php';
+
+            return $factory($c->get(ConfigStore::class));
         },
 
         LoggerInterface::class => function (ContainerInterface $c): LoggerInterface {

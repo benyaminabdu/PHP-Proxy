@@ -9,9 +9,6 @@ require __DIR__ . '/../vendor/autoload.php';
 
 $rootPath = dirname(__DIR__);
 
-$dotenv = Dotenv\Dotenv::createImmutable($rootPath);
-$dotenv->safeLoad();
-
 $containerBuilder = new ContainerBuilder();
 $containerBuilder->useAutowiring(true);
 

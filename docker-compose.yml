@@ -6,16 +6,9 @@ services:
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
-    environment:
-      APP_ENV: ${APP_ENV:-production}
-      APP_DEBUG: ${APP_DEBUG:-false}
-      API_KEY: ${API_KEY:-change-me-to-a-strong-secret-key}
-      BANK_BASE_URL: ${BANK_BASE_URL:-https://10.0.0.25}
-      TIMEOUT: ${TIMEOUT:-60}
-      LOG_LEVEL: ${LOG_LEVEL:-info}
-      VERIFY_SSL: ${VERIFY_SSL:-true}
     volumes:
       - ./logs:/app/logs
+      - ./storage:/app/storage
     restart: unless-stopped
     networks:
       - proxy-net

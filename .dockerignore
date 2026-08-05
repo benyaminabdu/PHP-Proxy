@@ -9,5 +9,7 @@ README.md
 postman
 *.md
 .env
+storage/config.json
+storage/config.json.tmp
 Dockerfile
 docker-compose.yml

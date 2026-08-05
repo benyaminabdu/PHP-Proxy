@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Services\ConfigStore;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Psr7\Response;
@@ -15,6 +16,7 @@ final class HealthController
      */
     public function __construct(
         private readonly array $settings,
+        private readonly ConfigStore $configStore,
     ) {
     }
 
@@ -26,6 +28,7 @@ final class HealthController
             'status' => 'ok',
             'service' => $this->settings['app']['name'] ?? 'bank-proxy',
             'version' => $this->settings['app']['version'] ?? '1.0',
+            'configured' => $this->configStore->isConfigured(),
         ];
 
         $response = new Response(200);

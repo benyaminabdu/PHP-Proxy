@@ -36,15 +36,21 @@ Target Banking API
 
 ## Quick start
 
-```bash
-# Optional: customize secrets and upstream
-cp .env.example .env
-# Edit API_KEY and BANK_BASE_URL
+No `.env` file is required.
 
+```bash
 docker compose up -d --build
 ```
 
-Service listens on **http://localhost:8080** (container name: `bank-proxy`).
+Then open the setup UI:
+
+**http://localhost:8080/setup**
+
+1. Password: `12345678`
+2. Fill in `API Key`, `Bank base URL`, timeout, etc. (defaults are pre-filled)
+3. Save — values are stored in `storage/config.json`
+
+Container name: **`bank-proxy`** · Port: **8080**
 
 Health check:
 
@@ -56,40 +62,43 @@ curl http://localhost:8080/health
 {
   "status": "ok",
   "service": "bank-proxy",
-  "version": "1.0"
+  "version": "1.0",
+  "configured": true
 }
 ```
 
-## Configuration
+## Configuration (UI)
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `API_KEY` | Shared secret for `X-API-Key` header | `change-me-to-a-strong-secret-key` |
-| `BANK_BASE_URL` | Upstream banking API base URL | `https://10.0.0.25` |
-| `TIMEOUT` | Outbound timeout (seconds) | `60` |
-| `VERIFY_SSL` | Verify upstream TLS certificate | `true` |
-| `APP_ENV` | Environment name | `production` |
-| `APP_DEBUG` | Expose internal error messages | `false` |
-| `LOG_LEVEL` | Monolog level | `info` |
+| Field | Description | UI default |
+|-------|-------------|------------|
+| API Key | Shared secret for `X-API-Key` header | _(empty — required)_ |
+| Bank base URL | Upstream banking API base URL | `https://10.0.0.25` |
+| Timeout | Outbound timeout (seconds) | `60` |
+| Verify SSL | Verify upstream TLS certificate | on |
+| Debug mode | Expose internal error messages | off |
+| Log level | Monolog level | `info` |
+
+Config file: `storage/config.json` (Docker volume `./storage`).
+
+Until configured, proxied routes return **HTTP 503** pointing you to `/setup`.
 
 ## Authentication
+
+### Setup UI
+
+`/setup` is protected with password **`12345678`**.
+
+### Proxy API
 
 Every proxied request must include:
 
 ```http
-X-API-Key: <API_KEY>
+X-API-Key: <API_KEY from setup>
 ```
 
-Missing or invalid keys receive **HTTP 401**:
+Missing or invalid keys receive **HTTP 401**.
 
-```json
-{
-  "success": false,
-  "message": "Invalid or missing API key"
-}
-```
-
-`GET /health` is public (no API key).
+`GET /health` and `/setup` are public to the API-key middleware (setup still needs its password).
 
 ## Predefined routes
 
@@ -107,7 +116,7 @@ Supported methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`.
 
 ```bash
 curl -X POST http://localhost:8080/payments \
-  -H "X-API-Key: change-me-to-a-strong-secret-key" \
+  -H "X-API-Key: your-api-key-from-setup" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{"amount":100.50,"currency":"USD"}'
@@ -140,85 +149,53 @@ If the upstream cannot be reached:
 
 ## Logging
 
-Every request is logged (file + stdout) with:
+Every request is logged (file + stdout) with timestamp, client IP, route, method, processing time, and response code.
 
-- Timestamp
-- Client IP
-- Route
-- Method
-- Processing time (ms)
-- Response code
-
-Errors include exception message, Guzzle/cURL detail, and stack trace.
-
-Logs: `logs/app.log` (also mounted via Docker volume).
+Logs: `logs/app.log` (Docker volume `./logs`).
 
 ## Project structure
 
 ```
 .
 ├── config/
-│   ├── dependencies.php
-│   ├── middleware.php
-│   ├── routes.php
-│   ├── routes_map.php      # predefined proxy → upstream map
-│   └── settings.php
 ├── public/
-│   ├── index.php
-│   └── router.php
 ├── src/
-│   ├── Controller/
-│   ├── Exception/
+│   ├── Controller/     # includes SetupController
 │   ├── Middleware/
-│   └── Services/
+│   └── Services/       # ConfigStore, ForwardingService, …
+├── storage/            # config.json (persisted)
 ├── logs/
 ├── postman/
-├── composer.json
-├── .env.example
 ├── Dockerfile
 └── docker-compose.yml
 ```
 
 ## Adding a new route
 
-Edit `config/routes_map.php`:
-
-```php
-[
-    'methods' => ['GET', 'POST'],
-    'proxy_path' => '/balance',
-    'upstream_path' => '/api/accounts/balance',
-    'upstream' => 'default',
-],
-```
-
-Rebuild or restart the container after changes.
+Edit `config/routes_map.php`, then rebuild/restart the container.
 
 ## Local development (without Docker)
 
 ```bash
-cp .env.example .env
 composer install
 composer start
-# or: php -S 0.0.0.0:8080 -t public public/router.php
+# open http://localhost:8080/setup
 ```
 
 ## Postman
 
 Import `postman/bank-proxy.postman_collection.json`.
 
-Set collection variables `baseUrl` and `apiKey`.
+Set collection variables `baseUrl` and `apiKey` (matching the value saved in `/setup`).
 
 ## Security notes
 
-- Never expose this service to the public internet without TLS termination and network controls.
-- Rotate `API_KEY` regularly.
-- Keep `VERIFY_SSL=true` in production.
+- The setup password is hardcoded for this deployment (`12345678`). Do not expose `/setup` on the public internet without additional network controls / TLS.
+- Rotate the proxy `API_KEY` regularly.
+- Keep Verify SSL enabled in production.
 - Destination hosts are never taken from the client.
 
 ## Extensibility
-
-Designed for future additions without redesign:
 
 | Feature | Extension point |
 |---------|-----------------|
@@ -229,7 +206,7 @@ Designed for future additions without redesign:
 | JWT authentication | Replace/extend `ApiKeyMiddleware` |
 | Metrics / Prometheus | New controller + middleware counters |
 | HTTPS certificate | Reverse proxy (IIS/nginx) or TLS sidecar |
-| IP whitelist | `security.ip_whitelist` in settings (ready for middleware) |
+| IP whitelist | `security.ip_whitelist` in settings |
 
 ## License
 

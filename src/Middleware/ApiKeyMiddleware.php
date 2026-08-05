@@ -13,7 +13,11 @@ use Psr\Http\Server\RequestHandlerInterface;
 final class ApiKeyMiddleware implements MiddlewareInterface
 {
     private const PUBLIC_PATHS = [
+        '/',
         '/health',
+        '/setup',
+        '/setup/login',
+        '/setup/logout',
     ];
 
     /**
