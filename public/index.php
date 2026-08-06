@@ -20,6 +20,9 @@ $container = $containerBuilder->build();
 AppFactory::setContainer($container);
 $app = AppFactory::create();
 
+// Do not use setBasePath here — Windows/XAMPP URL casing often differs from SCRIPT_NAME.
+// NormalizeRequestPathMiddleware rewrites the URI to an app-relative path instead.
+
 $middleware = require $rootPath . '/config/middleware.php';
 $middleware($app);
 

@@ -1,0 +1,1355 @@
+{
+  "info": {
+    "_postman_id": "09d2e7c0-5d7a-4339-b368-a91d0f0a42e8",
+    "name": "Unified_YagoutPay_to_T24_Remit",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "36296970"
+  },
+  "item": [
+    {
+      "name": "Token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "204e8295c9807d1888b7aa99faedaada",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "9d51c87019293d6b69ccd40c8478386d",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "unified-remitance-new-rest_scope",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unfied-remitance-new-oauth",
+            "oauth2",
+            "token"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Token",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "204e8295c9807d1888b7aa99faedaada",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "9d51c87019293d6b69ccd40c8478386d",
+                  "type": "text"
+                },
+                {
+                  "key": "scope",
+                  "value": "unified-remitance-new-rest_scope",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unfied-remitance-new-oauth",
+                "oauth2",
+                "token"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.29.0"
+            },
+            {
+              "key": "Accept",
+              "value": "*/*"
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4238edd0-3f9c-453c-9d47-e5e24dfcf96d"
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br"
+            },
+            {
+              "key": "X-Client-IP",
+              "value": "10.1.15.217"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af6878b9640037c2b1"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Jul 2025 08:50:44 GMT"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"token_type\": \"Bearer\",\n    \"access_token\": \"AAIgODg1ZGNjMWY2YzM2YmM2OTUzODY4MTc5Nzg3ZGE1ZTUTYg8JA6nbp0oa2TtQ4RumTpIxQm-3HJ2f2SpmY_Luy1pg3BekMn64rYIur6sCokH3osdUHj37CzXW6wEMrZNSQ6J96srDaZmvEoGWAHP7c-UGQBUHPPBA8CuO7jS-DpSHZ6xjpqvgDxsFD0BlVCxrpBEEon2QlWm2EkQId9sM-w\",\n    \"scope\": \"unified-remitance-new-rest_scope\",\n    \"expires_in\": 3600,\n    \"consented_on\": 1752742244\n}"
+        }
+      ]
+    },
+    {
+      "name": "AccountEnquiry",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "AAIgMjA0ZTgyOTVjOTgwN2QxODg4YjdhYTk5ZmFlZGFhZGFtAAxz2gl56z98XRBFcKgMhVr_1NAmnpTnqa9piGbAqKqzlpYbXJTNUm-Aon_azwDGkItbpLNwJcYK9tJjzK-hPhGMFevziyLpllCtuDityUReFUKUDKCTmbOodCnaXJUb4sTRXAMmdtvbPEGqEuuqrh_D2WYD3X6aw_xGrOWJDQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Unified_authorization",
+            "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Destination_Api_Name\": \"AccountEnquiry_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"ID\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"1000200461715\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "QUERY"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "AccountEnquiry",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "name": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"AccountEnquiry_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"ID\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"1000200461715\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "QUERY"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 19 Aug 2025 06:37:44 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af68a41bb700303a30"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,99;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [\n        {\n            \"Key\": \"AccountNumber\",\n            \"Value\": \"1000200461715\"\n        },\n        {\n            \"Key\": \"CustomerName\",\n            \"Value\": \"ALAZAR ESHETU MENGISTU\"\n        },\n        {\n            \"Key\": \"Restriction\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"Currency\",\n            \"Value\": \"ETB\"\n        }\n    ],\n    \"ResponseCode\": \"0\",\n    \"ResponseDescription\": \"Query Succesfully Completed\",\n    \"Status\": \"Success\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "OtherBankAccountEnquiry",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "AAIgMjA0ZTgyOTVjOTgwN2QxODg4YjdhYTk5ZmFlZGFhZGFoRKTxtDS8S7Z16jjvGDauiC__iL2E3R_GjAzut1UJHJ5pZfIV85TpHMOu662iojY-EOC0uYYerUHY0giUyaoqTuq9iivfH7TQpnAq-iNsAfmdqyknxgM4gxluRMzYVB7R0PU2mK0OwvRCKAKQVJE_gygLwUi2Dfa1LOJd-_0nqg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Unified_authorization",
+            "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Destination_Api_Name\": \"OtherBankAccEnquiry_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"instSwiftAdd\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"TSCPETAA\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        },\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"accountNumber\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"1000001003\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "QUERY"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OtherBankAccountEnquiry",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "name": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"OtherBankAccEnquiry_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"instSwiftAdd\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"TSCPETAA\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        },\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"accountNumber\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"1000001003\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "QUERY"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Jul 2025 13:50:04 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af687a50ff01355fd3"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,83;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [\n        {\n            \"Key\": \"accountNumber\",\n            \"Value\": \"1000001003\"\n        },\n        {\n            \"Key\": \"DestinationBank\",\n            \"Value\": \"TSEHAY BANK S.C\"\n        },\n        {\n            \"Key\": \"refnum\",\n            \"Value\": \"\"\n        },\n        {\n            \"Key\": \"beneficiaryName\",\n            \"Value\": \"MITIKU MUREZHA ADEB\"\n        }\n    ],\n    \"ResponseCode\": \"0\",\n    \"ResponseDescription\": \"Query Succesfully Completed\",\n    \"Status\": \"Success\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "ExchangeRate",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "AAIgMjA0ZTgyOTVjOTgwN2QxODg4YjdhYTk5ZmFlZGFhZGFoRKTxtDS8S7Z16jjvGDauiC__iL2E3R_GjAzut1UJHJ5pZfIV85TpHMOu662iojY-EOC0uYYerUHY0giUyaoqTuq9iivfH7TQpnAq-iNsAfmdqyknxgM4gxluRMzYVB7R0PU2mK0OwvRCKAKQVJE_gygLwUi2Dfa1LOJd-_0nqg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Unified_authorization",
+            "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Destination_Api_Name\": \"ExchangeRate_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12458878\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"@ID\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"USD\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "QUERY"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "ExchangeRate",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"ExchangeRate_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12458878\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"@ID\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"USD\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "QUERY"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 15 Jul 2026 07:06:39 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af6a57317e01e38282"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=remRL,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=remRL,99;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [\n        {\n            \"Key\": \"ID\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"NUMERICCCYCODE\",\n            \"Value\": \"840\"\n        },\n        {\n            \"Key\": \"CCYNAME\",\n            \"Value\": \"US Dollar\"\n        },\n        {\n            \"Key\": \"CURRENCYMARKET\",\n            \"Value\": \"Transaction\"\n        },\n        {\n            \"Key\": \"BUYRATE\",\n            \"Value\": \"138.7486\"\n        },\n        {\n            \"Key\": \"SELLRATE\",\n            \"Value\": \"157.0000\"\n        },\n        {\n            \"Key\": \"MIDRATE\",\n            \"Value\": \"147.8743\"\n        },\n        {\n            \"Key\": \"QuoteID\",\n            \"Value\": \"\"\n        },\n        {\n            \"Key\": \"ID\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"NUMERICCCYCODE\",\n            \"Value\": \"\"\n        },\n        {\n            \"Key\": \"CCYNAME\",\n            \"Value\": \"Dollar US\"\n        },\n        {\n            \"Key\": \"CURRENCYMARKET\",\n            \"Value\": \"Cash\"\n        },\n        {\n            \"Key\": \"BUYRATE\",\n            \"Value\": \"138.7486\"\n        },\n        {\n            \"Key\": \"SELLRATE\",\n            \"Value\": \"141.5236\"\n        },\n        {\n            \"Key\": \"MIDRATE\",\n            \"Value\": \"140.1361\"\n        },\n        {\n            \"Key\": \"QuoteID\",\n            \"Value\": \"\"\n        }\n    ],\n    \"ResponseCode\": \"0\",\n    \"ResponseDescription\": \"Query Succesfully Completed\",\n    \"Status\": \"Success\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "RMTFundtransfer",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "AAIgMjA0ZTgyOTVjOTgwN2QxODg4YjdhYTk5ZmFlZGFhZGHSpEcSOYptXfIEFk4kcDBIJPAgiGtKsZX7t1jT_Uk5vg9YTTv28-VaqV77h6gKiovLuqApTZE1Kpj_JGRk24SQu89EoUwqHZG8ihNM1tevh3nD3Y6hUeDGfDfF16MqsvXdsWS0-3vfstIBGRvCxKpJmvWYoEp1Iwo3heGJzBhFVA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Unified_authorization",
+            "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Destination_Api_Name\": \"RMTFundtransfer_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FTIIB123789\",\r\n    \"Amount\": \"1700000000\",\r\n    \"Debit_Reference\": \"FDGRs2F\",\r\n    \"Remitter_Name\": \"KID\",\r\n    \"Beneficiary_Name\": \"KAL\",\r\n    \"Credit_Currency\": \"ETB\",\r\n    \"Credit_Account\": \"1000153350217\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"OriginCountry\",\r\n            \"Value\": \"US\"\r\n        },\r\n        {\r\n            \"Key\": \"OriginCountryM\",\r\n            \"Value\": \"\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "PAYMENT"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "RMTFundtransfer",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "name": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"RMTFundtransfer_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FTIIB123789\",\r\n    \"Amount\": \"17\",\r\n    \"Debit_Reference\": \"FDGRs2F\",\r\n    \"Remitter_Name\": \"KID\",\r\n    \"Beneficiary_Name\": \"KAL\",\r\n    \"Credit_Currency\": \"ETB\",\r\n    \"Credit_Account\": \"1000153350217\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"OriginCountry\",\r\n            \"Value\": \"US\"\r\n        },\r\n        {\r\n            \"Key\": \"OriginCountryM\",\r\n            \"Value\": \"\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "PAYMENT"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Jul 2025 13:04:28 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af687a4654015e4402"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,97;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [\n        {\n            \"Key\": \"id\",\n            \"Value\": \"FT21343CDDTM\"\n        },\n        {\n            \"Key\": \"TRANSACTIONTYPE\",\n            \"Value\": \"AC\"\n        },\n        {\n            \"Key\": \"DEBITACCTNO\",\n            \"Value\": \"1000009472758\"\n        },\n        {\n            \"Key\": \"CURRENCYMKTDR\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"DEBITCURRENCY\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"DEBITVALUEDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"CREDITACCTNO\",\n            \"Value\": \"1000153350217\"\n        },\n        {\n            \"Key\": \"CURRENCYMKTCR\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"CREDITCURRENCY\",\n            \"Value\": \"ETB\"\n        },\n        {\n            \"Key\": \"CREDITAMOUNT\",\n            \"Value\": \"17.00\"\n        },\n        {\n            \"Key\": \"CREDITVALUEDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"TREASURYRATE\",\n            \"Value\": \"124.0086\"\n        },\n        {\n            \"Key\": \"PROCESSINGDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"gORDERINGCUST\"\n        },\n        {\n            \"Key\": \"CHARGECOMDISPLAY\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"COMMISSIONCODE\",\n            \"Value\": \"DEBIT PLUS CHARGES\"\n        },\n        {\n            \"Key\": \"CHARGECODE\",\n            \"Value\": \"DEBIT PLUS CHARGES\"\n        },\n        {\n            \"Key\": \"BASECURRENCY\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"PROFITCENTRECUST\",\n            \"Value\": \"1000665035\"\n        },\n        {\n            \"Key\": \"RETURNTODEPT\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"FEDFUNDS\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"POSITIONTYPE\",\n            \"Value\": \"TR\"\n        },\n        {\n            \"Key\": \"AMOUNTDEBITED\",\n            \"Value\": \"USD0.14\"\n        },\n        {\n            \"Key\": \"AMOUNTCREDITED\",\n            \"Value\": \"ETB17.00\"\n        },\n        {\n            \"Key\": \"CUSTOMERRATE\",\n            \"Value\": \"124.0086\"\n        },\n        {\n            \"Key\": \"gDELIVERYOUTREF\"\n        },\n        {\n            \"Key\": \"CREDITCOMPCODE\",\n            \"Value\": \"ET0010252\"\n        },\n        {\n            \"Key\": \"DEBITCOMPCODE\",\n            \"Value\": \"ET0010091\"\n        },\n        {\n            \"Key\": \"LOCAMTDEBITED\",\n            \"Value\": \"17.00\"\n        },\n        {\n            \"Key\": \"LOCAMTCREDITED\",\n            \"Value\": \"17.00\"\n        },\n        {\n            \"Key\": \"CUSTGROUPLEVEL\",\n            \"Value\": \"99\"\n        },\n        {\n            \"Key\": \"DEBITCUSTOMER\",\n            \"Value\": \"1000665035\"\n        },\n        {\n            \"Key\": \"CREDITCUSTOMER\",\n            \"Value\": \"1004011125\"\n        },\n        {\n            \"Key\": \"DRADVICEREQDYN\",\n            \"Value\": \"Y\"\n        },\n        {\n            \"Key\": \"CRADVICEREQDYN\",\n            \"Value\": \"Y\"\n        },\n        {\n            \"Key\": \"CHARGEDCUSTOMER\",\n            \"Value\": \"1000665035\"\n        },\n        {\n            \"Key\": \"TOTRECCOMM\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTRECCOMMLCL\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTRECCHG\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTRECCHGLCL\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"RATEFIXING\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"TOTRECCHGCRCCY\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTSNDCHGCRCCY\",\n            \"Value\": \"0.00\"\n        },\n        {\n            \"Key\": \"AUTHDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"ROUNDTYPE\",\n            \"Value\": \"NATURAL\"\n        },\n        {\n            \"Key\": \"gSTMTNOS\"\n        },\n        {\n            \"Key\": \"gOVERRIDE\"\n        },\n        {\n            \"Key\": \"CURRNO\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"gINPUTTER\"\n        },\n        {\n            \"Key\": \"gDATETIME\"\n        },\n        {\n            \"Key\": \"AUTHORISER\",\n            \"Value\": \"61702_IIBUSER.1_OFS_GCS\"\n        },\n        {\n            \"Key\": \"COCODE\",\n            \"Value\": \"ET0010001\"\n        },\n        {\n            \"Key\": \"DEPTCODE\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"REMNAME\",\n            \"Value\": \"KID\"\n        },\n        {\n            \"Key\": \"BENNME\",\n            \"Value\": \"KAL\"\n        },\n        {\n            \"Key\": \"BENCNTRY\",\n            \"Value\": \"US\"\n        },\n        {\n            \"Key\": \"REASON\",\n            \"Value\": \"PERSONAL USE\"\n        },\n        {\n            \"Key\": \"LINPUTVERSION\",\n            \"Value\": \"FUNDS.TRANSFER,REMITANCE\"\n        },\n        {\n            \"Key\": \"LAUTHVERSION\",\n            \"Value\": \"FUNDS.TRANSFER,REMITANCE\"\n        },\n        {\n            \"Key\": \"MOT\",\n            \"Value\": \"MTA\"\n        },\n        {\n            \"Key\": \"RESIDENTTYPE\",\n            \"Value\": \"Ethiopian\"\n        },\n        {\n            \"Key\": \"APPLICANTTYPE\",\n            \"Value\": \"Individual\"\n        },\n        {\n            \"Key\": \"BankName\",\n            \"Value\": \"CBE\"\n        },\n        {\n            \"Key\": \"CBEIMFCODE\",\n            \"Value\": \"4222000\"\n        },\n        {\n            \"Key\": \"NOTETYPE\",\n            \"Value\": \"Telegraphic Transfer\"\n        },\n        {\n            \"Key\": \"MTOREF\",\n            \"Value\": \"FDGR2F\"\n        }\n    ],\n    \"ResponseCode\": \"0\",\n    \"ResponseDescription\": \"Payment Succesfully Completed\",\n    \"Status\": \"Success\"\n}"
+        },
+        {
+          "name": "RMTFundtransfer",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"RMTFundtransfer_Connect\",\r\n    \"End_To_End_Txn_Id\": \"FTIIB123789\",\r\n    \"Amount\": \"1700000000\",\r\n    \"Debit_Reference\": \"FDGRs2F\",\r\n    \"Remitter_Name\": \"KID\",\r\n    \"Beneficiary_Name\": \"KAL\",\r\n    \"Credit_Currency\": \"ETB\",\r\n    \"Credit_Account\": \"1000153350217\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"OriginCountry\",\r\n            \"Value\": \"US\"\r\n        },\r\n        {\r\n            \"Key\": \"OriginCountryM\",\r\n            \"Value\": \"\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"CONNECTUSER\",\r\n    \"DEST_Password\": \"123456\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "PAYMENT"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 05 Sep 2025 12:49:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af68badc4900401880"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,96;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [],\n    \"ResponseCode\": \"99\",\n    \"ResponseDescription\": \"Insufficient Balance\",\n    \"Status\": \"Failure\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "OtherBankTransfer",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "AAIgMjA0ZTgyOTVjOTgwN2QxODg4YjdhYTk5ZmFlZGFhZGHSpEcSOYptXfIEFk4kcDBIJPAgiGtKsZX7t1jT_Uk5vg9YTTv28-VaqV77h6gKiovLuqApTZE1Kpj_JGRk24SQu89EoUwqHZG8ihNM1tevh3nD3Y6hUeDGfDfF16MqsvXdsWS0-3vfstIBGRvCxKpJmvWYoEp1Iwo3heGJzBhFVA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Unified_authorization",
+            "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Destination_Api_Name\": \"OtherBankTransfer_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"S1d11E347\",\r\n    \"Amount\": \"40000000000\",\r\n    \"Credit_Reference\": \"S1d2147a\",\r\n    \"Remitter_Name\": \"ELIAS TADESSE BAHIRU\",\r\n    \"Beneficiary_Name\": \"ABIY\",\r\n    \"Credit_Currency\": \"230\",\r\n    \"Credit_Account\": \"1000001003\",\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"Country\",\r\n            \"Value\": \"ENGLAND\"\r\n        },\r\n        {\r\n            \"Key\": \"InstId\",\r\n            \"Value\": \"231432\"\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "PAYMENT"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OtherBankTransfer",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "name": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"OtherBankTransfer_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"S1d11E347\",\r\n    \"Amount\": \"4\",\r\n    \"Credit_Reference\": \"S1d2147a\",\r\n    \"Remitter_Name\": \"ELIAS TADESSE BAHIRU\",\r\n    \"Beneficiary_Name\": \"ABIY\",\r\n    \"Credit_Currency\": \"230\",\r\n    \"Credit_Account\": \"1000001003\",\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"Country\",\r\n            \"Value\": \"ENGLAND\"\r\n        },\r\n        {\r\n            \"Key\": \"InstId\",\r\n            \"Value\": \"231432\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "PAYMENT"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Jul 2025 13:06:34 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af687a46d401352133"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,93;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [\n        {\n            \"Key\": \"id\",\n            \"Value\": \"FT21343Y4R2R\"\n        },\n        {\n            \"Key\": \"TRANSACTIONTYPE\",\n            \"Value\": \"ACLC\"\n        },\n        {\n            \"Key\": \"DEBITACCTNO\",\n            \"Value\": \"1000009472758\"\n        },\n        {\n            \"Key\": \"CURRENCYMKTDR\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"DEBITCURRENCY\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"DEBITVALUEDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"DEBITTHEIRREF\",\n            \"Value\": \"S1d11ET7\"\n        },\n        {\n            \"Key\": \"CREDITTHEIRREF\",\n            \"Value\": \"payment Reason\"\n        },\n        {\n            \"Key\": \"CREDITACCTNO\",\n            \"Value\": \"ETB1753600950162\"\n        },\n        {\n            \"Key\": \"CURRENCYMKTCR\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"CREDITCURRENCY\",\n            \"Value\": \"ETB\"\n        },\n        {\n            \"Key\": \"CREDITAMOUNT\",\n            \"Value\": \"4.00\"\n        },\n        {\n            \"Key\": \"CREDITVALUEDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"TREASURYRATE\",\n            \"Value\": \"124.0086\"\n        },\n        {\n            \"Key\": \"PROCESSINGDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"ORDERINGCUST\",\n            \"Value\": \"1000001003\"\n        },\n        {\n            \"Key\": \"ORDERINGBANK\",\n            \"Value\": \"A2A.TRANSFER\"\n        },\n        {\n            \"Key\": \"PAYMENTDETAILS\",\n            \"Value\": \"1000001003\"\n        },\n        {\n            \"Key\": \"CHARGECOMDISPLAY\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"COMMISSIONCODE\",\n            \"Value\": \"DEBIT PLUS CHARGES\"\n        },\n        {\n            \"Key\": \"CHARGECODE\",\n            \"Value\": \"DEBIT PLUS CHARGES\"\n        },\n        {\n            \"Key\": \"BASECURRENCY\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"PROFITCENTRECUST\",\n            \"Value\": \"1000665035\"\n        },\n        {\n            \"Key\": \"RETURNTODEPT\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"FEDFUNDS\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"POSITIONTYPE\",\n            \"Value\": \"TR\"\n        },\n        {\n            \"Key\": \"AMOUNTDEBITED\",\n            \"Value\": \"USD0.03\"\n        },\n        {\n            \"Key\": \"AMOUNTCREDITED\",\n            \"Value\": \"ETB4.00\"\n        },\n        {\n            \"Key\": \"CUSTOMERRATE\",\n            \"Value\": \"124.0086\"\n        },\n        {\n            \"Key\": \"DELIVERYOUTREF\",\n            \"Value\": \"D20250718030535790501-900.FT0001.1  DEBIT ADVICE\"\n        },\n        {\n            \"Key\": \"DELIVERYOUTREF\",\n            \"Value\": \"D20250718030535790600-910.FT0001.1  CREDIT ADVICE\"\n        },\n        {\n            \"Key\": \"CREDITCOMPCODE\",\n            \"Value\": \"ET0010162\"\n        },\n        {\n            \"Key\": \"DEBITCOMPCODE\",\n            \"Value\": \"ET0010091\"\n        },\n        {\n            \"Key\": \"LOCAMTDEBITED\",\n            \"Value\": \"4.00\"\n        },\n        {\n            \"Key\": \"LOCAMTCREDITED\",\n            \"Value\": \"4.00\"\n        },\n        {\n            \"Key\": \"CUSTGROUPLEVEL\",\n            \"Value\": \"99\"\n        },\n        {\n            \"Key\": \"DEBITCUSTOMER\",\n            \"Value\": \"1000665035\"\n        },\n        {\n            \"Key\": \"DRADVICEREQDYN\",\n            \"Value\": \"Y\"\n        },\n        {\n            \"Key\": \"CRADVICEREQDYN\",\n            \"Value\": \"Y\"\n        },\n        {\n            \"Key\": \"CHARGEDCUSTOMER\",\n            \"Value\": \"1000665035\"\n        },\n        {\n            \"Key\": \"TOTRECCOMM\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTRECCOMMLCL\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTRECCHG\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTRECCHGLCL\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"RATEFIXING\",\n            \"Value\": \"NO\"\n        },\n        {\n            \"Key\": \"TOTRECCHGCRCCY\",\n            \"Value\": \"0\"\n        },\n        {\n            \"Key\": \"TOTSNDCHGCRCCY\",\n            \"Value\": \"0.00\"\n        },\n        {\n            \"Key\": \"AUTHDATE\",\n            \"Value\": \"20211209\"\n        },\n        {\n            \"Key\": \"ROUNDTYPE\",\n            \"Value\": \"NATURAL\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"210190305357904.01\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"1-4\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"ET0010091\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"210190305357904.02\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"1-2\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"ET0010162\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"210190305357904.03\"\n        },\n        {\n            \"Key\": \"STMTNOS\",\n            \"Value\": \"1-2\"\n        },\n        {\n            \"Key\": \"gOVERRIDE\"\n        },\n        {\n            \"Key\": \"CURRNO\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"INPUTTER\",\n            \"Value\": \"3053_IIBUSER.1__OFS_GCS\"\n        },\n        {\n            \"Key\": \"DATETIME\",\n            \"Value\": \"2507181605\"\n        },\n        {\n            \"Key\": \"AUTHORISER\",\n            \"Value\": \"3053_IIBUSER.1_OFS_GCS\"\n        },\n        {\n            \"Key\": \"COCODE\",\n            \"Value\": \"ET0010001\"\n        },\n        {\n            \"Key\": \"DEPTCODE\",\n            \"Value\": \"1\"\n        },\n        {\n            \"Key\": \"REMNAME\",\n            \"Value\": \"ELIAS TADESSE BAHIRU\"\n        },\n        {\n            \"Key\": \"BENNME\",\n            \"Value\": \"ABIY\"\n        },\n        {\n            \"Key\": \"COUNTRY\",\n            \"Value\": \"ENGLAND\"\n        },\n        {\n            \"Key\": \"A2ACURRENCY\",\n            \"Value\": \"230\"\n        },\n        {\n            \"Key\": \"INSTID\",\n            \"Value\": \"231432\"\n        },\n        {\n            \"Key\": \"LINPUTVERSION\",\n            \"Value\": \"FUNDS.TRANSFER,A2A.INC.WS\"\n        },\n        {\n            \"Key\": \"LAUTHVERSION\",\n            \"Value\": \"FUNDS.TRANSFER,A2A.INC.WS\"\n        }\n    ],\n    \"ResponseCode\": \"0\",\n    \"ResponseDescription\": \"Payment Succesfully Completed\",\n    \"Status\": \"Success\"\n}"
+        },
+        {
+          "name": "OtherBankTransfer",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"OtherBankTransfer_Connect\",\r\n    \"End_To_End_Txn_Id\": \"S1d11E347\",\r\n    \"Amount\": \"40000000000\",\r\n    \"Credit_Reference\": \"S1d2147a\",\r\n    \"Remitter_Name\": \"ELIAS TADESSE BAHIRU\",\r\n    \"Beneficiary_Name\": \"ABIY\",\r\n    \"Credit_Currency\": \"230\",\r\n    \"Credit_Account\": \"1000001003\",\r\n    \"DEST_UserName\": \"CONNECTUSER\",\r\n    \"DEST_Password\": \"123456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"Country\",\r\n            \"Value\": \"ENGLAND\"\r\n        },\r\n        {\r\n            \"Key\": \"InstId\",\r\n            \"Value\": \"231432\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "PAYMENT"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 05 Sep 2025 12:49:49 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af68badc6a00356921"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,95;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [],\n    \"ResponseCode\": \"99\",\n    \"ResponseDescription\": \"Insufficient Balance\",\n    \"Status\": \"Failure\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Setelement Account",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "AAIgMjA0ZTgyOTVjOTgwN2QxODg4YjdhYTk5ZmFlZGFhZGFoRKTxtDS8S7Z16jjvGDauiC__iL2E3R_GjAzut1UJHJ5pZfIV85TpHMOu662iojY-EOC0uYYerUHY0giUyaoqTuq9iivfH7TQpnAq-iNsAfmdqyknxgM4gxluRMzYVB7R0PU2mK0OwvRCKAKQVJE_gygLwUi2Dfa1LOJd-_0nqg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Unified_authorization",
+            "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Destination_Api_Name\": \"SettlementAccount_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"@ID\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"1000084743805\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+          "protocol": "https",
+          "host": [
+            "cp4idevdpgwlb",
+            "cbe",
+            "com",
+            "et"
+          ],
+          "port": "443",
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "QUERY"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Setelement Account",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Unified_authorization",
+                "value": "Basic VW5pZmllZDpQYXNzd29yZA==",
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "name": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Destination_Api_Name\": \"SettlementAccount_YAGOUTPAY\",\r\n    \"End_To_End_Txn_Id\": \"FT12456\",\r\n    \"Additional_Fields\": [\r\n        {\r\n            \"Key\": \"columnName\",\r\n            \"Value\": \"@ID\"\r\n        },\r\n        {\r\n            \"Key\": \"criteriaValue\",\r\n            \"Value\": \"1000084743805\"\r\n        },\r\n        {\r\n            \"Key\": \"operand\",\r\n            \"Value\": \"EQ\"\r\n        }\r\n    ],\r\n    \"DEST_UserName\": \"YAGOUT1\",\r\n    \"DEST_Password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://cp4idevdpgwlb.cbe.com.et:443/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
+              "protocol": "https",
+              "host": [
+                "cp4idevdpgwlb",
+                "cbe",
+                "com",
+                "et"
+              ],
+              "port": "443",
+              "path": [
+                "cbe-dev",
+                "sandbox",
+                "unified_remitance_new_rest",
+                "QUERY"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "POST"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000;"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Server",
+              "value": "IBM App Connect Enterprise"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Jul 2025 12:39:39 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Global-Transaction-ID",
+              "value": "1602c8af687a4089015e14d2"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "name=default,100;"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "name=default,94;"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"Additional_Fields\": [\n        {\n            \"Key\": \"ACCOUNTNO\",\n            \"Value\": \"1000009472758\"\n        },\n        {\n            \"Key\": \"ACCOUNTTITLE1\",\n            \"Value\": \"ETHIOPIAN TOURIST TRADING ENTERPISE\"\n        },\n        {\n            \"Key\": \"CCY\",\n            \"Value\": \"USD\"\n        },\n        {\n            \"Key\": \"WORKINGBAL\",\n            \"Value\": \"1,777,192.40\"\n        },\n        {\n            \"Key\": \"ACTUALBAL\",\n            \"Value\": \"1,780,479.16\"\n        },\n        {\n            \"Key\": \"CLEAREDBAL\",\n            \"Value\": \"1,780,479.16\"\n        }\n    ],\n    \"ResponseCode\": \"0\",\n    \"ResponseDescription\": \"Query Succesfully Completed\",\n    \"Status\": \"Success\"\n}"
+        }
+      ]
+    }
+  ]
+}

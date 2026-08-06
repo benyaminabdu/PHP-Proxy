@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# Send all non-file requests to Slim (index.php)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

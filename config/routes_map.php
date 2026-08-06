@@ -3,31 +3,34 @@
 declare(strict_types=1);
 
 /**
- * Predefined proxy routes.
+ * Predefined proxy routes for CBE Unified Remittance (YagoutPay → T24).
+ *
+ * BANK_BASE_URL in /setup should be: https://172.30.113.20:2014
  *
  * Clients may ONLY call these proxy paths. Destination hosts are never
- * taken from the client. To add a route, define proxy_path + upstream path.
+ * taken from the client.
  *
- * Future: set "upstream" to a named key from settings.upstream for
- * multi-bank support.
+ * Note: AccountEnquiry, OtherBankAccountEnquiry, ExchangeRate, and SettlementAccount
+ * all use QUERY (differ by Destination_Api_Name in the JSON body).
+ * RMTFundtransfer and OtherBankTransfer both use PAYMENT.
  */
 return [
     [
-        'methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-        'proxy_path' => '/payments',
-        'upstream_path' => '/api/payments',
+        'methods' => ['POST'],
+        'proxy_path' => '/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token',
+        'upstream_path' => '/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token',
         'upstream' => 'default',
     ],
     [
-        'methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-        'proxy_path' => '/refund',
-        'upstream_path' => '/api/refund',
+        'methods' => ['POST'],
+        'proxy_path' => '/cbe-dev/sandbox/unified_remitance_new_rest/QUERY',
+        'upstream_path' => '/cbe-dev/sandbox/unified_remitance_new_rest/QUERY',
         'upstream' => 'default',
     ],
     [
-        'methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-        'proxy_path' => '/payments/{id}',
-        'upstream_path' => '/api/payments/{id}',
+        'methods' => ['POST'],
+        'proxy_path' => '/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT',
+        'upstream_path' => '/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT',
         'upstream' => 'default',
     ],
 ];

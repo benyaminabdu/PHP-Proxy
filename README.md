@@ -106,20 +106,21 @@ Routes are defined in `config/routes_map.php`. Clients may only call these paths
 
 | Proxy route | Upstream |
 |-------------|----------|
-| `/payments` | `{BANK_BASE_URL}/api/payments` |
-| `/payments/{id}` | `{BANK_BASE_URL}/api/payments/{id}` |
-| `/refund` | `{BANK_BASE_URL}/api/refund` |
+| `/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token` | `{BANK_BASE_URL}/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token` |
+| `/cbe-dev/sandbox/unified_remitance_new_rest/QUERY` | `{BANK_BASE_URL}/cbe-dev/sandbox/unified_remitance_new_rest/QUERY` |
+| `/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT` | `{BANK_BASE_URL}/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT` |
 
-Supported methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`.
+Supported methods on these routes: `POST`.
+
+Set `BANK_BASE_URL` in `/setup` to `https://172.30.113.20:2014` (or your IPsec-reachable host).
 
 ### Example
 
 ```bash
-curl -X POST http://localhost:8080/payments \
-  -H "X-API-Key: your-api-key-from-setup" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{"amount":100.50,"currency":"USD"}'
+curl -X POST "http://196.188.187.145/PHP-Proxy/public/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token" \
+  -H "X-API-Key: your-setup-api-key" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  --data-binary @token-body.txt
 ```
 
 ## Forwarding behavior

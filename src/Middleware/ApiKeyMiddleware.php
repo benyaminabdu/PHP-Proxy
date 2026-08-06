@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use App\Exception\UnauthorizedException;
+use App\Support\RequestPath;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -30,9 +31,9 @@ final class ApiKeyMiddleware implements MiddlewareInterface
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $path = $request->getUri()->getPath();
+        $path = RequestPath::relative($request);
 
-        if (in_array($path, self::PUBLIC_PATHS, true)) {
+        if (in_array($path, self::PUBLIC_PATHS, true) || str_starts_with($path, '/setup/')) {
             return $handler->handle($request);
         }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Services\ConfigStore;
+use App\Support\RequestPath;
 use App\Support\SetupCredentials;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -24,7 +25,7 @@ final class SetupController
     {
         unset($request, $response);
 
-        return $this->redirect($this->configStore->isConfigured() ? '/health' : '/setup');
+        return $this->redirect($this->configStore->isConfigured() ? $this->url('/health') : $this->url('/setup'));
     }
 
     public function show(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
@@ -53,7 +54,7 @@ final class SetupController
 
         $_SESSION[self::SESSION_KEY] = true;
 
-        return $this->redirect('/setup');
+        return $this->redirect($this->url('/setup'));
     }
 
     public function save(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
@@ -62,7 +63,7 @@ final class SetupController
         $this->startSession();
 
         if (!$this->isAuthenticated()) {
-            return $this->redirect('/setup');
+            return $this->redirect($this->url('/setup'));
         }
 
         $body = (array) $request->getParsedBody();
@@ -101,7 +102,7 @@ final class SetupController
         $this->startSession();
         unset($_SESSION[self::SESSION_KEY]);
 
-        return $this->redirect('/setup');
+        return $this->redirect($this->url('/setup'));
     }
 
     private function startSession(): void
@@ -118,6 +119,19 @@ final class SetupController
     private function isAuthenticated(): bool
     {
         return ($_SESSION[self::SESSION_KEY] ?? false) === true;
+    }
+
+    /**
+     * Base path for subdirectory installs (e.g. /php-proxy/public). Empty for Docker/root.
+     */
+    private function basePath(): string
+    {
+        return RequestPath::basePath();
+    }
+
+    private function url(string $path): string
+    {
+        return $this->basePath() . $path;
     }
 
     private function redirect(string $location): ResponseInterface
@@ -139,13 +153,15 @@ final class SetupController
             ? '<div class="banner error">' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</div>'
             : '';
 
+        $loginAction = htmlspecialchars($this->url('/setup/login'), ENT_QUOTES, 'UTF-8');
+
         return $this->layout(
             'Setup login',
             <<<HTML
             <h1>Bank Proxy Setup</h1>
             <p class="lead">Enter the setup password to configure this service.</p>
             {$errorHtml}
-            <form method="post" action="/setup/login" class="card">
+            <form method="post" action="{$loginAction}" class="card">
                 <label>
                     <span>Password</span>
                     <input type="password" name="password" required autofocus autocomplete="current-password">
@@ -184,6 +200,9 @@ final class SetupController
             $levelOptions .= '<option value="' . $level . '" ' . $selected . '>' . $level . '</option>';
         }
 
+        $logoutAction = htmlspecialchars($this->url('/setup/logout'), ENT_QUOTES, 'UTF-8');
+        $saveAction = htmlspecialchars($this->url('/setup'), ENT_QUOTES, 'UTF-8');
+
         return $this->layout(
             'Setup',
             <<<HTML
@@ -192,13 +211,13 @@ final class SetupController
                     <h1>Bank Proxy Setup</h1>
                     <p class="lead">Status: <strong>{$status}</strong> · Last saved: {$configuredAt}</p>
                 </div>
-                <form method="post" action="/setup/logout">
+                <form method="post" action="{$logoutAction}">
                     <button type="submit" class="secondary">Logout</button>
                 </form>
             </div>
             {$errorHtml}
             {$successHtml}
-            <form method="post" action="/setup" class="card">
+            <form method="post" action="{$saveAction}" class="card">
                 <label>
                     <span>API Key <em>(required — clients send this as X-API-Key)</em></span>
                     <input type="text" name="api_key" value="{$apiKey}" required autocomplete="off" placeholder="Generate a long random secret">

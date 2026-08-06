@@ -2,17 +2,17 @@
   "info": {
     "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "name": "Bank Proxy",
-    "description": "HTTP forwarding service for banking API access via IPsec-reachable upstream.",
+    "description": "HTTP forwarding service for CBE Unified Remittance via IPsec-reachable upstream.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080"
+      "value": "http://196.188.187.145/PHP-Proxy/public"
     },
     {
       "key": "apiKey",
-      "value": "change-me-to-a-strong-secret-key"
+      "value": "your-setup-api-key"
     }
   ],
   "item": [
@@ -25,75 +25,35 @@
           "raw": "{{baseUrl}}/health",
           "host": ["{{baseUrl}}"],
           "path": ["health"]
-        },
-        "description": "Public health check. No API key required."
+        }
       }
     },
     {
-      "name": "Create Payment",
+      "name": "Token",
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "X-API-Key",
             "value": "{{apiKey}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Accept",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{bankToken}}",
-            "disabled": true
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"amount\": 100.50,\n  \"currency\": \"USD\",\n  \"reference\": \"INV-001\"\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/payments",
-          "host": ["{{baseUrl}}"],
-          "path": ["payments"]
-        },
-        "description": "Forwards to {BANK_BASE_URL}/api/payments"
-      }
-    },
-    {
-      "name": "Get Payment",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-API-Key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "Accept",
-            "value": "application/json"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/payments/123?include=status",
+          "raw": "{{baseUrl}}/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token",
           "host": ["{{baseUrl}}"],
-          "path": ["payments", "123"],
-          "query": [
-            {
-              "key": "include",
-              "value": "status"
-            }
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unfied-remitance-new-oauth",
+            "oauth2",
+            "token"
           ]
         },
-        "description": "Forwards to {BANK_BASE_URL}/api/payments/123"
+        "description": "Forwards to {BANK_BASE_URL}/cbe-dev/sandbox/unfied-remitance-new-oauth/oauth2/token. Use same body/headers as the bank Postman Token request."
       }
     },
     {
-      "name": "Refund",
+      "name": "QUERY",
       "request": {
         "method": "POST",
         "header": [
@@ -112,36 +72,54 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"payment_id\": \"123\",\n  \"amount\": 50.00,\n  \"reason\": \"customer_request\"\n}"
+          "raw": "{\n  \"Destination_Api_Name\": \"AccountEnquiry_YAGOUTPAY\",\n  \"End_To_End_Txn_Id\": \"FT12456\"\n}"
         },
         "url": {
-          "raw": "{{baseUrl}}/refund",
+          "raw": "{{baseUrl}}/cbe-dev/sandbox/unified_remitance_new_rest/QUERY",
           "host": ["{{baseUrl}}"],
-          "path": ["refund"]
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "QUERY"
+          ]
         },
-        "description": "Forwards to {BANK_BASE_URL}/api/refund"
+        "description": "Shared by AccountEnquiry, OtherBankAccountEnquiry, ExchangeRate, SettlementAccount (change Destination_Api_Name / body)."
       }
     },
     {
-      "name": "Unauthorized (missing API key)",
+      "name": "PAYMENT",
       "request": {
         "method": "POST",
         "header": [
           {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
             "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
             "value": "application/json"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{}"
+          "raw": "{\n  \"Destination_Api_Name\": \"RMTFundtransfer_YAGOUTPAY\",\n  \"End_To_End_Txn_Id\": \"FTIIB123789\"\n}"
         },
         "url": {
-          "raw": "{{baseUrl}}/payments",
+          "raw": "{{baseUrl}}/cbe-dev/sandbox/unified_remitance_new_rest/PAYMENT",
           "host": ["{{baseUrl}}"],
-          "path": ["payments"]
+          "path": [
+            "cbe-dev",
+            "sandbox",
+            "unified_remitance_new_rest",
+            "PAYMENT"
+          ]
         },
-        "description": "Expects HTTP 401"
+        "description": "Shared by RMTFundtransfer and OtherBankTransfer (change Destination_Api_Name / body)."
       }
     }
   ]
